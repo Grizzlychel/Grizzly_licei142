@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file: 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' file: 'unsafe-inline'; img-src 'self' file: data: blob:">
+  <title>Grizzly — Редактор робота</title>
+  <link rel="stylesheet" href="editor.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "../node_modules/three/build/three.module.js",
+        "three/addons/": "../node_modules/three/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <header>
+    <span class="title"><img class="brandIcon" src="../assets/grizzly-64.png" alt="" title="Grizzly">Редактор робота</span>
+    <select id="profile" title="Профиль робота" hidden></select>
+    <span class="seg" id="views">
+      <button data-view="top">Сверху</button>
+      <button data-view="side">Сбоку</button>
+      <button data-view="iso" class="active">Обзор</button>
+    </span>
+    <button id="btnFactory" title="Вернуть робота к заводской сборке (robots/factory). Сохраняется кнопкой «Сохранить»">Заводской</button>
+    <button id="btnSave" class="primary" disabled>Сохранить</button>
+    <span id="status" class="status"></span>
+  </header>
+  <main>
+    <aside class="list">
+      <div id="attWrap" class="att" hidden>
+        <b>Навесное оборудование</b>
+        <select id="attachment" title="Детали организаторов: крепление сервопривода и хват"></select>
+        <div id="attNote" class="note"></div>
+        <div id="postWrap" class="posts" hidden>
+          <select id="post" title="Высотная опора на верху балки"></select>
+          <select id="postArm" title="Перекладина Г на опоре"></select>
+        </div>
+      </div>
+      <b>Компоненты</b>
+      <div id="compList"></div>
+    </aside>
+    <section class="view"><canvas id="view"></canvas></section>
+    <aside class="side">
+      <div class="seg sideTabs">
+        <button data-side="comp" class="active">Компонент</button>
+        <button data-side="params">Параметры</button>
+      </div>
+      <div class="sidePage" data-side="comp">
+        <b id="compTitle">—</b>
+        <div id="compForm" class="form"></div>
+        <div class="row"><label for="grid">Сетка, мм</label>
+          <select id="grid"><option value="0">нет</option><option value="10" selected>10 — палуба</option><option value="2.54">2,54 — макетная плата</option></select></div>
+      </div>
+      <div class="sidePage" data-side="params" hidden>
+        <div id="paramForm" class="form"></div>
+      </div>
+      <div id="issues" class="issues"></div>
+    </aside>
+  </main>
+  <script type="module" src="editor.js"></script>
+</body>
+</html>

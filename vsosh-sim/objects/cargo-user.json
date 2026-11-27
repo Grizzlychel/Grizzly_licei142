@@ -1,0 +1,57 @@
+{
+ "units": "mm, g",
+ "description": "Свои грузы: создаются в окне «Грузы» симулятора (кнопка ✎ рядом с «Груз +»).",
+ "cargo": [
+  {
+   "id": "kub",
+   "title": "Куб",
+   "shape": "cylinder",
+   "size_mm": [
+    50,
+    50,
+    100
+   ],
+   "mass_g": 150,
+   "friction": 0.5,
+   "face_colors": {
+    "top": "#ff0000",
+    "bottom": "#ff0000",
+    "sides": "#ff0000"
+   }
+  },
+  {
+   "id": "cilindr",
+   "title": "Цилиндр",
+   "shape": "cylinder",
+   "size_mm": [
+    70,
+    70,
+    120
+   ],
+   "mass_g": 150,
+   "friction": 0.5,
+   "face_colors": {
+    "top": "#ffffff",
+    "bottom": "#ffffff",
+    "sides": "#ffffff"
+   }
+  },
+  {
+   "id": "gruz-1",
+   "title": "Груз 1",
+   "shape": "box",
+   "size_mm": [
+    50,
+    50,
+    50
+   ],
+   "mass_g": 50,
+   "friction": 0.5,
+   "face_colors": {
+    "top": "#e0a030",
+    "bottom": "#e0a030",
+    "sides": "#e0a030"
+   }
+  }
+ ]
+}

@@ -1,0 +1,499 @@
+{
+ "units": "mm",
+ "origin": "левый верхний угол баннера, ось X вправо, ось Y вниз",
+ "size_mm": [
+  2006,
+  2006
+ ],
+ "texture": "field.png",
+ "texture_px_per_mm": 1,
+ "line_width_mm": 50,
+ "id": "kegelring-makro",
+ "title": "Кегельринг-Макро",
+ "short_title": "Кегельринг-Макро",
+ "description": "Робот выталкивает из ринга 8 белых кеглей. Белый круг Ø1500 мм, ограничительная линия 50 мм, кегли Ø70 × 120 мм. Отмечено 16 положений в двух рядах: расстановку определяет жеребьёвка.",
+ "source": "30419caf-___________________________________.pdf, страница 1",
+ "zones": [
+  {
+   "id": "RING",
+   "label": "ринг",
+   "kind": "circle",
+   "center": [
+    1004.5,
+    1003
+   ],
+   "r": 750
+  },
+  {
+   "id": "BORDER",
+   "label": "ограничительная линия",
+   "kind": "circle",
+   "center": [
+    1004.5,
+    1003
+   ],
+   "r": 800
+  },
+  {
+   "id": "START",
+   "label": "старт",
+   "kind": "rect",
+   "rect": [
+    900.5,
+    899.5,
+    208,
+    208
+   ]
+  },
+  {
+   "id": "POS1",
+   "label": "наружный ряд",
+   "kind": "circle",
+   "center": [
+    1629.5,
+    1261.6
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS2",
+   "label": "наружный ряд",
+   "kind": "circle",
+   "center": [
+    1628.2,
+    744.5
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS3",
+   "label": "наружный ряд",
+   "kind": "circle",
+   "center": [
+    746.3,
+    379.3
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS4",
+   "label": "наружный ряд",
+   "kind": "circle",
+   "center": [
+    379.4,
+    748.4
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS5",
+   "label": "наружный ряд",
+   "kind": "circle",
+   "center": [
+    1262.7,
+    379.4
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS6",
+   "label": "наружный ряд",
+   "kind": "circle",
+   "center": [
+    1262.7,
+    1626.4
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS7",
+   "label": "наружный ряд",
+   "kind": "circle",
+   "center": [
+    746.3,
+    1626.4
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS8",
+   "label": "наружный ряд",
+   "kind": "circle",
+   "center": [
+    381.1,
+    1261.2
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS9",
+   "label": "внутренний ряд",
+   "kind": "circle",
+   "center": [
+    1004.7,
+    615.8
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS10",
+   "label": "внутренний ряд",
+   "kind": "circle",
+   "center": [
+    758.2,
+    708.5
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS11",
+   "label": "внутренний ряд",
+   "kind": "circle",
+   "center": [
+    1275.7,
+    731.7
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS12",
+   "label": "внутренний ряд",
+   "kind": "circle",
+   "center": [
+    1379.7,
+    990.7
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS13",
+   "label": "внутренний ряд",
+   "kind": "circle",
+   "center": [
+    629.8,
+    990.7
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS14",
+   "label": "внутренний ряд",
+   "kind": "circle",
+   "center": [
+    1277.2,
+    1248.6
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS15",
+   "label": "внутренний ряд",
+   "kind": "circle",
+   "center": [
+    732.6,
+    1248.7
+   ],
+   "r": 35
+  },
+  {
+   "id": "POS16",
+   "label": "внутренний ряд",
+   "kind": "circle",
+   "center": [
+    1004.7,
+    1365.7
+   ],
+   "r": 35
+  }
+ ],
+ "tour": {
+  "judge": "criteria"
+ },
+ "tasks": [
+  {
+   "n": 1,
+   "title": "Вытолкнуть кегли",
+   "time_limit_s": 60,
+   "text": "Робот стоит в центре ринга. За 60 секунд вытолкнуть все кегли за ограничительную линию, не выехав за неё целиком.",
+   "start": {
+    "zone": "START"
+   },
+   "lottery": {
+    "objects": [
+     "K1",
+     "K2",
+     "K3",
+     "K4",
+     "K5",
+     "K6",
+     "K7",
+     "K8"
+    ],
+    "positions": [
+     "POS1",
+     "POS2",
+     "POS3",
+     "POS4",
+     "POS5",
+     "POS6",
+     "POS7",
+     "POS8",
+     "POS9",
+     "POS10",
+     "POS11",
+     "POS12",
+     "POS13",
+     "POS14",
+     "POS15",
+     "POS16"
+    ]
+   },
+   "score": [
+    {
+     "points": 1,
+     "check": "object_outside_zone",
+     "args": {
+      "zone": "RING",
+      "object": "K1"
+     },
+     "text": "кегля 1 вытолкнута за ограничительную линию"
+    },
+    {
+     "points": 1,
+     "check": "object_outside_zone",
+     "args": {
+      "zone": "RING",
+      "object": "K2"
+     },
+     "text": "кегля 2 вытолкнута за ограничительную линию"
+    },
+    {
+     "points": 1,
+     "check": "object_outside_zone",
+     "args": {
+      "zone": "RING",
+      "object": "K3"
+     },
+     "text": "кегля 3 вытолкнута за ограничительную линию"
+    },
+    {
+     "points": 1,
+     "check": "object_outside_zone",
+     "args": {
+      "zone": "RING",
+      "object": "K4"
+     },
+     "text": "кегля 4 вытолкнута за ограничительную линию"
+    },
+    {
+     "points": 1,
+     "check": "object_outside_zone",
+     "args": {
+      "zone": "RING",
+      "object": "K5"
+     },
+     "text": "кегля 5 вытолкнута за ограничительную линию"
+    },
+    {
+     "points": 1,
+     "check": "object_outside_zone",
+     "args": {
+      "zone": "RING",
+      "object": "K6"
+     },
+     "text": "кегля 6 вытолкнута за ограничительную линию"
+    },
+    {
+     "points": 1,
+     "check": "object_outside_zone",
+     "args": {
+      "zone": "RING",
+      "object": "K7"
+     },
+     "text": "кегля 7 вытолкнута за ограничительную линию"
+    },
+    {
+     "points": 1,
+     "check": "object_outside_zone",
+     "args": {
+      "zone": "RING",
+      "object": "K8"
+     },
+     "text": "кегля 8 вытолкнута за ограничительную линию"
+    },
+    {
+     "points": 1,
+     "check": "robot_crosses_zone",
+     "args": {
+      "zone": "RING"
+     },
+     "text": "робот не покинул ринг целиком"
+    }
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "id": "K1",
+   "shape": "cylinder",
+   "center": [
+    1629.5,
+    1261.6
+   ],
+   "size_mm": [
+    70,
+    70,
+    120
+   ],
+   "angle_deg": 0,
+   "fixed": false,
+   "mass_g": 50,
+   "friction": 0.4,
+   "color": "#ffffff"
+  },
+  {
+   "id": "K2",
+   "shape": "cylinder",
+   "center": [
+    1628.2,
+    744.5
+   ],
+   "size_mm": [
+    70,
+    70,
+    120
+   ],
+   "angle_deg": 0,
+   "fixed": false,
+   "mass_g": 50,
+   "friction": 0.4,
+   "color": "#ffffff"
+  },
+  {
+   "id": "K3",
+   "shape": "cylinder",
+   "center": [
+    746.3,
+    379.3
+   ],
+   "size_mm": [
+    70,
+    70,
+    120
+   ],
+   "angle_deg": 0,
+   "fixed": false,
+   "mass_g": 50,
+   "friction": 0.4,
+   "color": "#ffffff"
+  },
+  {
+   "id": "K4",
+   "shape": "cylinder",
+   "center": [
+    379.4,
+    748.4
+   ],
+   "size_mm": [
+    70,
+    70,
+    120
+   ],
+   "angle_deg": 0,
+   "fixed": false,
+   "mass_g": 50,
+   "friction": 0.4,
+   "color": "#ffffff"
+  },
+  {
+   "id": "K5",
+   "shape": "cylinder",
+   "center": [
+    1262.7,
+    379.4
+   ],
+   "size_mm": [
+    70,
+    70,
+    120
+   ],
+   "angle_deg": 0,
+   "fixed": false,
+   "mass_g": 50,
+   "friction": 0.4,
+   "color": "#ffffff"
+  },
+  {
+   "id": "K6",
+   "shape": "cylinder",
+   "center": [
+    1262.7,
+    1626.4
+   ],
+   "size_mm": [
+    70,
+    70,
+    120
+   ],
+   "angle_deg": 0,
+   "fixed": false,
+   "mass_g": 50,
+   "friction": 0.4,
+   "color": "#ffffff"
+  },
+  {
+   "id": "K7",
+   "shape": "cylinder",
+   "center": [
+    746.3,
+    1626.4
+   ],
+   "size_mm": [
+    70,
+    70,
+    120
+   ],
+   "angle_deg": 0,
+   "fixed": false,
+   "mass_g": 50,
+   "friction": 0.4,
+   "color": "#ffffff"
+  },
+  {
+   "id": "K8",
+   "shape": "cylinder",
+   "center": [
+    381.1,
+    1261.2
+   ],
+   "size_mm": [
+    70,
+    70,
+    120
+   ],
+   "angle_deg": 0,
+   "fixed": false,
+   "mass_g": 50,
+   "friction": 0.4,
+   "color": "#ffffff"
+  }
+ ],
+ "generator": "tools/fields/kegelring-makro.js",
+ "rules": {
+  "time_limit_s": 60,
+  "kegs": 8,
+  "keg_d_mm": 70,
+  "keg_h_mm": 120,
+  "keg_mass_g_max": 50,
+  "robot_max_mm": [
+   200,
+   200
+  ],
+  "start": "строго в центр ринга",
+  "lottery": "расстановка кеглей по двум рядам определяется жеребьёвкой",
+  "source": "Регламент «Кегельринг: для продолжающих», версия 1.1 от 20.11.2019"
+ },
+ "open_questions": [
+  "Масса кегли в регламенте задана верхней границей: 50 г — оценка"
+ ]
+}

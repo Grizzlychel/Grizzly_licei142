@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Grizzly — Редактор поля</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file: 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' file: 'unsafe-inline'; worker-src 'self' file: blob: data:; img-src 'self' file: data: blob:">
+  <link rel="stylesheet" href="../renderer/style.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body class="editor">
+  <header>
+    <span class="title"><img class="brandIcon" src="../assets/grizzly-64.png" alt="" title="Grizzly">Редактор поля</span>
+    <button id="btnOpenSrc" class="primary">Открыть чертёж</button>
+    <select id="openField" title="Открыть готовое поле"><option value="">Открыть поле…</option></select>
+    <span class="seg" id="tools">
+      <button data-tool="scale" disabled>Масштаб</button>
+      <button data-tool="field" disabled>Границы</button>
+      <button data-tool="pick" disabled>Выбрать</button>
+    </span>
+    <button id="btnSave" disabled>Сохранить поле</button>
+    <span id="status" class="status">Откройте PDF или PNG с чертежом полигона</span>
+  </header>
+  <main class="editorMain">
+    <section class="canvasWrap"><canvas id="view"></canvas></section>
+    <aside class="side">
+      <div class="row"><label for="fTitle">Название</label><input id="fTitle" placeholder="Поле 2"></div>
+      <div class="row"><label for="fId">Папка</label><input id="fId" placeholder="wro-2026"></div>
+      <div class="seg sideTabs">
+        <button data-side="pole" class="active">Поле</button>
+        <button data-side="risunok">Рисунок</button>
+        <button data-side="razmetka">Разметка</button>
+        <button data-side="zadaniya">Задания</button>
+      </div>
+      <div class="sidePage" data-side="pole">
+      <div class="step">
+        <b>Масштаб</b>
+        <div class="row"><label for="fMm">Между точками, мм</label><input id="fMm" type="number" value="1000" min="1"></div>
+        <div id="scaleOut" class="val">—</div>
+      </div>
+      <div class="step">
+        <b>Границы поля</b>
+        <div id="fieldOut" class="val">—</div>
+      </div>
+      <div class="step">
+        <b>Стол</b>
+        <div class="row"><label for="tW">Ширина, мм</label><input id="tW" type="number" min="0" placeholder="как поле"></div>
+        <div class="row"><label for="tH">Глубина, мм</label><input id="tH" type="number" min="0" placeholder="как поле"></div>
+      </div>
+      <div class="step">
+        <b>Бортики</b>
+        <div class="row"><label for="wH">Высота, мм</label><input id="wH" type="number" min="0" value="0"></div>
+        <div class="row"><label for="wT">Толщина, мм</label><input id="wT" type="number" min="1" value="20"></div>
+      </div>
+      <div class="step">
+        <b>Страница PDF</b>
+        <div class="row"><input id="fPage" type="number" value="1" min="1"><span id="pageOut" class="val">—</span></div>
+      </div>
+      </div>
+      <div class="sidePage" data-side="risunok" hidden>
+      <div class="step">
+        <b>Поле с нуля</b>
+        <div class="row"><label for="nW">Ширина, мм</label><input id="nW" type="number" value="2000" min="100"></div>
+        <div class="row"><label for="nH">Глубина, мм</label><input id="nH" type="number" value="1500" min="100"></div>
+        <button id="btnNew">Создать чистое поле</button>
+      </div>
+      <div class="step">
+        <b>Рисование</b>
+        <div class="seg tools">
+          <button data-tool="d_line" disabled>Линия</button>
+          <button data-tool="d_arc" disabled>Дуга</button>
+          <button data-tool="d_rect" disabled>Прямоугольник</button>
+          <button data-tool="d_circle" disabled>Круг</button>
+        </div>
+        <div class="row"><label for="dColor">Цвет</label><input id="dColor" type="color" value="#000000"></div>
+        <div class="row"><label for="dWidth">Толщина, мм</label><input id="dWidth" type="number" value="30" min="1"></div>
+        <div class="row"><label for="dRadius">Скругление, мм</label><input id="dRadius" type="number" value="300" min="0"></div>
+        <div class="row"><label for="dFill">Заливка</label><input id="dFill" type="checkbox"></div>
+        <button id="btnUndo">Отменить рисунок</button>
+      </div>
+      </div>
+      <div class="sidePage" data-side="razmetka" hidden>
+      <div class="step">
+        <b>Зоны</b>
+        <div class="seg tools">
+          <button data-tool="rect" disabled>Прямоугольник</button>
+          <button data-tool="circle" disabled>Круг</button>
+          <button data-tool="rect_rot" disabled>Повёрнутый</button>
+        </div>
+        <div id="zoneList" class="zoneList"></div>
+        <div id="zoneForm" class="zoneForm"></div>
+      </div>
+      <div class="step">
+        <b>Предметы</b>
+        <div class="seg tools">
+          <button data-tool="o_wall" disabled>Стенка</button>
+          <button data-tool="o_box" disabled>Куб</button>
+          <button data-tool="o_cylinder" disabled>Цилиндр</button>
+        </div>
+        <div class="row objCargoRow" title="Положить на поле груз из списка грузов симулятора (свои грузы создаются в симуляторе: ✎ рядом с «Груз +»)">
+          <select id="objCargo"></select><button id="objAddCargo">+ Груз</button>
+        </div>
+        <div id="objList" class="zoneList"></div>
+        <div id="objForm" class="zoneForm"></div>
+      </div>
+      <div class="step">
+        <b>Шкала черт</b>
+        <div class="seg tools"><button data-tool="marks" disabled>Обвести шкалу</button></div>
+        <div class="row"><label for="mFrom">Подпись первой</label><input id="mFrom" type="number" value="100"></div>
+        <div class="row"><label for="mTo">Подпись последней</label><input id="mTo" type="number" value="10"></div>
+        <div class="row"><label for="mStep">Шаг подписи</label><input id="mStep" type="number" value="10" min="0.1"></div>
+        <div id="marksOut" class="val">—</div>
+      </div>
+      </div>
+      <div class="sidePage" data-side="zadaniya" hidden>
+      <div class="step">
+        <b>Задания</b>
+        <div id="taskList" class="zoneList"></div>
+        <button id="btnAddTask">Добавить задание</button>
+        <div id="taskForm" class="zoneForm"></div>
+      </div>
+      </div>
+      <div id="issues" class="issues"></div>
+    </aside>
+  </main>
+  <script type="module" src="editor.js"></script>
+</body>
+</html>

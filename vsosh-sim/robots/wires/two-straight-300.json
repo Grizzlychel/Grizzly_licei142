@@ -1,0 +1,13 @@
+{
+  "id": "two-straight-300",
+  "title": "Две прямые проволоки по 300 мм (как выдаются по требованиям РЭ 2026/27)",
+  "frame": "система координат качалки: начало — ось сервопривода, Z — ось вращения, X — направление качалки в нейтрали (90°)",
+  "wires": [
+    { "id": "W1", "diameter_mm": 2.0,
+      "root": { "position_mm": [15, 8, 0], "yaw_deg": 0, "pitch_deg": 0, "roll_deg": 0 },
+      "segments": [ { "length_mm": 300 } ] },
+    { "id": "W2", "diameter_mm": 2.0,
+      "root": { "position_mm": [15, -8, 0], "yaw_deg": 0, "pitch_deg": 0, "roll_deg": 0 },
+      "segments": [ { "length_mm": 300 } ] }
+  ]
+}

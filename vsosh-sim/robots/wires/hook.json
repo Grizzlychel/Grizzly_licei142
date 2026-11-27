@@ -1,0 +1,14 @@
+{
+  "id": "hook",
+  "title": "Пример: крюк для подтягивания объекта",
+  "frame": "система координат качалки: начало — ось сервопривода, Z — ось вращения, X — направление качалки в нейтрали (90°)",
+  "wires": [
+    { "id": "W1", "diameter_mm": 2.0,
+      "root": { "position_mm": [15, 0, 0], "yaw_deg": 0, "pitch_deg": 0, "roll_deg": 0 },
+      "segments": [
+        { "length_mm": 180 },
+        { "length_mm": 40, "twist_deg": 90, "bend_deg": -90 },
+        { "length_mm": 25, "bend_deg": -90 }
+      ] }
+  ]
+}

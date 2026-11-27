@@ -1,0 +1,107 @@
+{
+ "units": "mm, g",
+ "description": "Настраиваемые грузы. Все параметры редактируются; в симуляторе груз — твёрдое тело с массой, трением и цветом граней.",
+ "limits": {
+  "size_min_mm": 10,
+  "size_max_mm": 400,
+  "mass_min_g": 1,
+  "mass_max_g": 2000
+ },
+ "defaults_note": "Размеры и масса грузов в заданиях ЗЭ 2026 не указаны. Основание 166×106 мм выведено из задания дня 2: минимальное основание, закрывающее самый большой зелёный прямоугольник (161×101 мм), плюс 5 мм запаса; проверено, что такой груз помещается во все 9 кругов. Высота и масса — условные, замените по реальному грузу.",
+ "cargo": [
+  {
+   "id": "cargo-day1",
+   "title": "Груз (ЗЭ 2026, день 1)",
+   "shape": "box",
+   "size_mm": [
+    166,
+    106,
+    60
+   ],
+   "mass_g": 100,
+   "friction": 0.5,
+   "face_colors": {
+    "top": "#ffffff",
+    "bottom": "#ffffff",
+    "sides": "#ffffff"
+   },
+   "stackable": true,
+   "placeholder": [
+    "size_mm[2]",
+    "mass_g",
+    "friction"
+   ],
+   "source": "prob_1.pdf: задачи 3–10"
+  },
+  {
+   "id": "hypothesis",
+   "title": "«Гипотеза» — груз с серой гранью (ЗЭ 2026, день 2)",
+   "shape": "box",
+   "size_mm": [
+    166,
+    106,
+    60
+   ],
+   "mass_g": 100,
+   "friction": 0.5,
+   "face_colors": {
+    "top": "#808080",
+    "bottom": "#ffffff",
+    "sides": "#ffffff"
+   },
+   "stackable": true,
+   "placeholder": [
+    "size_mm[2]",
+    "mass_g",
+    "friction",
+    "face_colors.bottom",
+    "face_colors.sides"
+   ],
+   "source": "prob_2.pdf: термины «Гипотеза», «Груз находится в городе»"
+  },
+  {
+   "id": "discovery",
+   "title": "«Открытие» — груз с белой гранью (ЗЭ 2026, день 2)",
+   "shape": "box",
+   "size_mm": [
+    166,
+    106,
+    60
+   ],
+   "mass_g": 100,
+   "friction": 0.5,
+   "face_colors": {
+    "top": "#ffffff",
+    "bottom": "#ffffff",
+    "sides": "#ffffff"
+   },
+   "stackable": true,
+   "placeholder": [
+    "size_mm[2]",
+    "mass_g",
+    "friction",
+    "face_colors.sides"
+   ],
+   "source": "prob_2.pdf: «Открытие» при начальной расстановке находится под грузом «Гипотеза»"
+  },
+  {
+   "id": "keglya",
+   "title": "Кегля (банка 330 мл)",
+   "shape": "cylinder",
+   "size_mm": [
+    70,
+    70,
+    120
+   ],
+   "mass_g": 50,
+   "friction": 0.4,
+   "face_colors": {
+    "top": "#ffffff",
+    "bottom": "#ffffff",
+    "sides": "#ffffff"
+   },
+   "stackable": false,
+   "source": "Регламент «Слалом по линии» 1.0: Ø70, высота 120, не более 50 г, обтянута белой бумагой"
+  }
+ ]
+}

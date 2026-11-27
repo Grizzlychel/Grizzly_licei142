@@ -1,0 +1,317 @@
+{
+ "units": "mm",
+ "origin": "левый верхний угол баннера, ось X вправо, ось Y вниз",
+ "size_mm": [
+  2500,
+  1500
+ ],
+ "texture": "field.png",
+ "texture_px_per_mm": 1.0,
+ "line_width_mm": 30,
+ "id": "zakl-2026-day2",
+ "title": "Поле 2 («Колмогоровград»)",
+ "source_pdf": "docs/tasks/zakl-2026/robot_field_2_day.pdf",
+ "task_pdf": "docs/tasks/zakl-2026/prob_2.pdf",
+ "zones": [
+  {
+   "id": "CAPITAL",
+   "name": "Колмогоровград",
+   "kind": "circle_outline",
+   "color": "red",
+   "center": [
+    1244.1,
+    749.4
+   ],
+   "r_stroke_center": 199.4,
+   "r_outer": 206.0,
+   "r_inner": 192.5
+  },
+  {
+   "id": "CITY1",
+   "label": "1",
+   "name": "Алгоритм",
+   "kind": "circle_outline",
+   "color": "yellow",
+   "center": [
+    257.1,
+    749.4
+   ],
+   "r_stroke_center": 166.1,
+   "r_outer": 168.4,
+   "r_inner": 163.8
+  },
+  {
+   "id": "PAD1",
+   "label": "1",
+   "kind": "rect_outline_rotated",
+   "color": "green",
+   "center": [
+    191,
+    748
+   ],
+   "length_mm": 161,
+   "width_mm": 101,
+   "angle_deg": 90.0,
+   "note": "зелёный прямоугольник: груз должен полностью его закрывать"
+  },
+  {
+   "id": "CITY2",
+   "label": "2",
+   "name": "Векторград",
+   "kind": "circle_outline",
+   "color": "yellow",
+   "center": [
+    655.7,
+    236.9
+   ],
+   "r_stroke_center": 166.1,
+   "r_outer": 168.4,
+   "r_inner": 163.8
+  },
+  {
+   "id": "PAD2",
+   "label": "2",
+   "kind": "rect_outline_rotated",
+   "color": "green",
+   "center": [
+    607,
+    195
+   ],
+   "length_mm": 154,
+   "width_mm": 97,
+   "angle_deg": 131.0,
+   "note": "зелёный прямоугольник: груз должен полностью его закрывать"
+  },
+  {
+   "id": "CITY3",
+   "label": "3",
+   "name": "Кибертауэр",
+   "kind": "circle_outline",
+   "color": "yellow",
+   "center": [
+    1253.6,
+    236.9
+   ],
+   "r_stroke_center": 166.1,
+   "r_outer": 168.3,
+   "r_inner": 163.8
+  },
+  {
+   "id": "PAD3",
+   "label": "3",
+   "kind": "rect_outline_rotated",
+   "color": "green",
+   "center": [
+    1254,
+    172
+   ],
+   "length_mm": 154,
+   "width_mm": 98,
+   "angle_deg": -178.6,
+   "note": "зелёный прямоугольник: груз должен полностью его закрывать"
+  },
+  {
+   "id": "CITY4",
+   "label": "4",
+   "name": "Нейросити",
+   "kind": "circle_outline",
+   "color": "yellow",
+   "center": [
+    1832.5,
+    236.9
+   ],
+   "r_stroke_center": 166.1,
+   "r_outer": 168.3,
+   "r_inner": 163.8
+  },
+  {
+   "id": "PAD4",
+   "label": "4",
+   "kind": "rect_outline_rotated",
+   "color": "green",
+   "center": [
+    1880,
+    192
+   ],
+   "length_mm": 154,
+   "width_mm": 97,
+   "angle_deg": 48.9,
+   "note": "зелёный прямоугольник: груз должен полностью его закрывать"
+  },
+  {
+   "id": "CITY5",
+   "label": "5",
+   "name": "Кодоград",
+   "kind": "circle_outline",
+   "color": "yellow",
+   "center": [
+    2231.1,
+    512.1
+   ],
+   "r_stroke_center": 166.1,
+   "r_outer": 168.4,
+   "r_inner": 163.8
+  },
+  {
+   "id": "PAD5",
+   "label": "5",
+   "kind": "rect_outline_rotated",
+   "color": "green",
+   "center": [
+    2294,
+    498
+   ],
+   "length_mm": 154,
+   "width_mm": 97,
+   "angle_deg": 76.7,
+   "note": "зелёный прямоугольник: груз должен полностью его закрывать"
+  },
+  {
+   "id": "CITY6",
+   "label": "6",
+   "name": "Фрактал",
+   "kind": "circle_outline",
+   "color": "yellow",
+   "center": [
+    2231.1,
+    986.6
+   ],
+   "r_stroke_center": 166.1,
+   "r_outer": 168.3,
+   "r_inner": 163.8
+  },
+  {
+   "id": "PAD6",
+   "label": "6",
+   "kind": "rect_outline_rotated",
+   "color": "green",
+   "center": [
+    2293,
+    1003
+   ],
+   "length_mm": 154,
+   "width_mm": 97,
+   "angle_deg": 103.5,
+   "note": "зелёный прямоугольник: груз должен полностью его закрывать"
+  },
+  {
+   "id": "CITY7",
+   "label": "7",
+   "name": "Сенсорика",
+   "kind": "circle_outline",
+   "color": "yellow",
+   "center": [
+    1832.5,
+    1261.8
+   ],
+   "r_stroke_center": 166.1,
+   "r_outer": 168.3,
+   "r_inner": 163.8
+  },
+  {
+   "id": "PAD7",
+   "label": "7",
+   "kind": "rect_outline_rotated",
+   "color": "green",
+   "center": [
+    1880,
+    1305
+   ],
+   "length_mm": 154,
+   "width_mm": 97,
+   "angle_deg": 131.1,
+   "note": "зелёный прямоугольник: груз должен полностью его закрывать"
+  },
+  {
+   "id": "CITY8",
+   "label": "8",
+   "name": "Матрица",
+   "kind": "circle_outline",
+   "color": "yellow",
+   "center": [
+    1253.6,
+    1261.8
+   ],
+   "r_stroke_center": 166.1,
+   "r_outer": 168.3,
+   "r_inner": 163.8
+  },
+  {
+   "id": "PAD8",
+   "label": "8",
+   "kind": "rect_outline_rotated",
+   "color": "green",
+   "center": [
+    1253,
+    1327
+   ],
+   "length_mm": 154,
+   "width_mm": 97,
+   "angle_deg": 178.7,
+   "note": "зелёный прямоугольник: груз должен полностью его закрывать"
+  },
+  {
+   "id": "CITY9",
+   "label": "9",
+   "name": "Интеграл",
+   "kind": "circle_outline",
+   "color": "yellow",
+   "center": [
+    655.7,
+    1261.8
+   ],
+   "r_stroke_center": 166.1,
+   "r_outer": 168.4,
+   "r_inner": 163.8
+  },
+  {
+   "id": "PAD9",
+   "label": "9",
+   "kind": "rect_outline_rotated",
+   "color": "green",
+   "center": [
+    608,
+    1305
+   ],
+   "length_mm": 154,
+   "width_mm": 97,
+   "angle_deg": 48.9,
+   "note": "зелёный прямоугольник: груз должен полностью его закрывать"
+  }
+ ],
+ "lottery": {
+  "cards": "1..9",
+  "rule": "3 города — только «гипотеза», ещё 3 — «гипотеза» над «открытием»"
+ },
+ "scoring_hint": {
+  "checksum": "троичное 9-разрядное число: город 1 — младший разряд; 2 = гипотеза+открытие, 1 = только гипотеза, 0 = пусто"
+ },
+ "open_questions": [
+  "координаты получены разметкой растра 1 px = 1 мм, точность ±2 мм",
+  "размер и масса грузов в PDF не указаны — задаются в objects/cargo-presets.json; основание должно быть не меньше 161×101 мм и не больше 191×131 мм при одинаковом запасе по сторонам (проверка checkFieldCargo)"
+ ],
+ "cargo_presets": [
+  "hypothesis",
+  "discovery"
+ ],
+ "cargo_rules": {
+  "in_city": "проекция груза полностью внутри жёлтого круга CITYn и полностью закрывает зелёный прямоугольник PADn",
+  "stack": "«Открытие» при начальной расстановке находится под «Гипотезой»",
+  "check": "tools/geom/cargo.js → checkFieldCargo(); граница круга — внутренний край жёлтой линии (r_inner)",
+  "source": "prob_2.pdf"
+ },
+ "short_title": "Поле 2 («Колмогоровград»)",
+ "description": "Основной этап ЗЭ ВсОШ 2026. Страна Робототехники: столица «Колмогоровград» — красный круг в центре, девять городов — жёлтые круги, соединённые дорогами. В городах бывают «гипотезы» (груз с серой гранью) и «открытия» (груз с белой гранью) — «открытие» лежит под «гипотезой».",
+ "task": {
+  "title": "Гипотезы и открытия",
+  "text": "Жребий задаёт три города только с «гипотезами» и ещё три города с «гипотезой» и «открытием» под ней; остальные три пусты. Робот стартует из столицы, запоминает изначальную расстановку, переносит все «открытия» в столицу, раскладывает «гипотезы» по одной в города, где изначально не было открытий, финиширует в столице и выводит расстановку на дисплей: строка 1 — города с открытиями, строка 3 — города только с гипотезами, строка 5 — контрольная сумма.",
+  "time_limit_s": 180,
+  "max_points": 27
+ },
+ "tour": {
+  "day": 2,
+  "judge": "встроенный судья практического тура ВсОШ"
+ },
+ "hidden": true,
+ "hidden_note": "поле скрыто из списка по просьбе пользователя: остальные поля будут добавляться редактором или импортом PDF организатора. Данные и критерии сохранены."
+}

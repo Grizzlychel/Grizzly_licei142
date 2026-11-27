@@ -1,0 +1,403 @@
+{
+  "units": "mm",
+  "origin": "левый верхний угол баннера, ось X вправо, ось Y вниз",
+  "size_mm": [
+    3000,
+    1600
+  ],
+  "texture": "field.png",
+  "texture_px_per_mm": 1,
+  "line_width_mm": 30,
+  "id": "uchebnoe-pole",
+  "title": "Учебное поле",
+  "short_title": "Учебное поле",
+  "description": "Шесть занятий с роботом «БУБА» от простого к сложному: экран, езда по энкодерам, разворот, линия, дальномер, толкание. У каждого занятия — подсказки, заготовка скетча и проверка судьёй.",
+  "source": "tools/fields/uchebnoe-pole.js",
+  "zones": [
+    {
+      "id": "START1",
+      "label": "старт 1",
+      "kind": "rect",
+      "rect": [
+        100,
+        1150,
+        350,
+        350
+      ]
+    },
+    {
+      "id": "FINISH1",
+      "label": "финиш 1",
+      "kind": "rect",
+      "rect": [
+        800,
+        1125,
+        400,
+        400
+      ]
+    },
+    {
+      "id": "WALLSTOP",
+      "label": "стоп у стенки",
+      "kind": "rect",
+      "rect": [
+        2450,
+        1125,
+        440,
+        400
+      ]
+    },
+    {
+      "id": "START2",
+      "label": "старт 2",
+      "kind": "rect",
+      "rect": [
+        100,
+        150,
+        350,
+        350
+      ]
+    },
+    {
+      "id": "FINISH2",
+      "label": "финиш 2",
+      "kind": "rect",
+      "rect": [
+        1400,
+        700,
+        400,
+        450
+      ]
+    },
+    {
+      "id": "START3",
+      "label": "старт 3",
+      "kind": "rect",
+      "rect": [
+        2275,
+        295,
+        250,
+        250
+      ]
+    },
+    {
+      "id": "RING",
+      "label": "ринг",
+      "kind": "circle",
+      "center": [
+        2450,
+        420
+      ],
+      "r": 330
+    },
+    {
+      "id": "RINGOUT",
+      "label": "граница ринга",
+      "kind": "circle",
+      "center": [
+        2450,
+        420
+      ],
+      "r": 360
+    }
+  ],
+  "scale": {
+    "id": "SCALE",
+    "kind": "scale_lines",
+    "x_range": [
+      80,
+      520
+    ],
+    "marks": [
+      {
+        "value": 1,
+        "y": 800
+      }
+    ]
+  },
+  "objects": [
+    {
+      "id": "WALL",
+      "shape": "box",
+      "center": [
+        2900,
+        1300
+      ],
+      "size_mm": [
+        20,
+        450,
+        120
+      ],
+      "angle_deg": 0,
+      "fixed": true,
+      "color": "#8a8f99"
+    },
+    {
+      "id": "CUBE",
+      "shape": "box",
+      "center": [
+        2680,
+        420
+      ],
+      "size_mm": [
+        60,
+        60,
+        60
+      ],
+      "angle_deg": 0,
+      "fixed": false,
+      "mass_g": 60,
+      "friction": 0.4,
+      "color": "#e0a030"
+    }
+  ],
+  "start": {
+    "zone": "START1",
+    "yaw_deg": 0
+  },
+  "tour": {
+    "judge": "criteria",
+    "lessons": true
+  },
+  "tasks": [
+    {
+      "n": 1,
+      "title": "Привет, экран",
+      "time_limit_s": 30,
+      "start": {
+        "zone": "START1",
+        "yaw_deg": 0
+      },
+      "text": "Выведите на экран робота в первой строке слово HELLO крупным или обычным шрифтом. Робот стоит в стартовом квадрате.",
+      "lesson": {
+        "level": 1,
+        "goal": "дисплей SSD1306 по I²C, библиотека Adafruit SSD1306",
+        "hints": [
+          "Подключите библиотеки: #include <Adafruit_GFX.h> и #include <Adafruit_SSD1306.h>. Экран 128 × 64, адрес OLED_ADDR (0x3C).",
+          "В setup(): oled.begin(SSD1306_SWITCHCAPVCC, OLED_ADDR); затем clearDisplay(), setTextColor(SSD1306_WHITE), setCursor(0, 0), print(\"HELLO\") и обязательно display().",
+          "Судья читает только латиницу и цифры стандартного шрифта. Русские буквы этот шрифт не выводит."
+        ],
+        "sketch": "zagotovki/zanyatie-1.ino",
+        "solution": "resheniya/zanyatie-1.ino"
+      },
+      "score": [
+        {
+          "points": 2,
+          "check": "display_line",
+          "args": {
+            "n": 1,
+            "text": "HELLO"
+          },
+          "text": "в первой строке экрана — HELLO"
+        },
+        {
+          "points": 1,
+          "check": "robot_in_zone",
+          "args": {
+            "zone": "START1"
+          },
+          "text": "робот остался в стартовом квадрате"
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "title": "Вперёд до финиша",
+      "time_limit_s": 30,
+      "start": {
+        "zone": "START1",
+        "yaw_deg": 0
+      },
+      "text": "По нажатию кнопки SB1 проехать прямо около 70 см и остановиться так, чтобы робот целиком стоял в синем квадрате ФИНИШ 1.",
+      "lesson": {
+        "level": 1,
+        "goal": "моторы через DRV8870, ожидание кнопки, езда по времени или по энкодерам",
+        "hints": [
+          "Мотор вперёд: analogWrite(IN1, скорость); analogWrite(IN2, 0). Стоп: оба входа 0 (выбег) или оба 255 (торможение).",
+          "Подождите нажатия SB1: while (digitalRead(BTN_1) == LOW) {} — кнопка «Старт» в панели нажимает SB1 за вас.",
+          "Точнее всего — по энкодерам: один оборот колеса Ø62,8 мм — это 197 мм пути, 2 × 11 × 57,1 ≈ 1256 отсчётов по обоим фронтам канала A."
+        ],
+        "sketch": "zagotovki/zanyatie-2.ino",
+        "solution": "resheniya/zanyatie-2.ino"
+      },
+      "score": [
+        {
+          "points": 2,
+          "check": "robot_in_zone",
+          "args": {
+            "zone": "FINISH1"
+          },
+          "text": "робот целиком в квадрате ФИНИШ 1"
+        },
+        {
+          "points": 1,
+          "check": "robot_stopped",
+          "args": {},
+          "text": "робот остановился"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "title": "Туда и обратно",
+      "time_limit_s": 45,
+      "start": {
+        "zone": "START1",
+        "yaw_deg": 90
+      },
+      "text": "Робот смотрит вверх, на чёрную черту. Целиком переехать за черту, развернуться на 180° и вернуться в стартовый квадрат.",
+      "lesson": {
+        "level": 2,
+        "goal": "разворот на месте, счёт энкодеров, последовательность действий",
+        "hints": [
+          "Разворот на месте: левое колесо назад, правое вперёд с одинаковой скоростью. Колея 173,8 мм — на 180° каждое колесо проходит π · 173,8 / 2 ≈ 273 мм.",
+          "Делите программу на функции: forward(мм), turn(градусы) — и вызывайте их по очереди.",
+          "Если робот проскакивает — снижайте скорость перед остановкой или тормозите (оба входа 255)."
+        ],
+        "sketch": "zagotovki/zanyatie-3.ino",
+        "solution": "resheniya/zanyatie-3.ino"
+      },
+      "score": [
+        {
+          "points": 1,
+          "check": "robot_beyond_line",
+          "args": {
+            "mark": 1
+          },
+          "text": "робот целиком переехал черту"
+        },
+        {
+          "points": 1,
+          "check": "robot_turned",
+          "args": {
+            "deg": 180
+          },
+          "text": "робот развернулся на 180°"
+        },
+        {
+          "points": 1,
+          "check": "robot_in_zone",
+          "args": {
+            "zone": "START1"
+          },
+          "text": "робот вернулся в стартовый квадрат"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "title": "По линии",
+      "time_limit_s": 60,
+      "start": {
+        "zone": "START2",
+        "yaw_deg": 0
+      },
+      "text": "Проехать по чёрной линии до её конца и остановиться в синем квадрате ФИНИШ 2.",
+      "lesson": {
+        "level": 2,
+        "goal": "два датчика линии, П-регулятор, остановка в конце линии",
+        "hints": [
+          "analogRead(LINE_L) и analogRead(LINE_R): на белом около 90, на чёрном около 940.",
+          "П-регулятор: u = K · (левый − правый); левый мотор BASE − u, правый BASE + u. Начните с BASE 150 и K 0,18.",
+          "Линия кончилась — оба датчика видят белое. Подождите 50–100 мс подряд, чтобы не остановиться на случайной ошибке, и выключите моторы."
+        ],
+        "sketch": "zagotovki/zanyatie-4.ino",
+        "solution": "resheniya/zanyatie-4.ino"
+      },
+      "score": [
+        {
+          "points": 2,
+          "check": "robot_in_zone",
+          "args": {
+            "zone": "FINISH2"
+          },
+          "text": "робот целиком в квадрате ФИНИШ 2"
+        },
+        {
+          "points": 1,
+          "check": "robot_stopped",
+          "args": {},
+          "text": "робот остановился"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "title": "Стоп у стенки",
+      "time_limit_s": 45,
+      "start": {
+        "zone": "START1",
+        "yaw_deg": 0
+      },
+      "text": "Ехать к стенке у правого края поля и остановиться в жёлтой полосе перед ней, не врезавшись. Расстояние меряйте дальномером Sharp на переду робота.",
+      "lesson": {
+        "level": 3,
+        "goal": "дальномер Sharp GP2Y0A21, порог по напряжению, плавная остановка",
+        "hints": [
+          "analogRead(IR_SHARP): чем ближе препятствие, тем больше число. На 30 см — около 260, на 15 см — около 490, на 10 см — около 710.",
+          "Новое значение Sharp — раз в 38 мс: не читайте его чаще и сглаживайте среднее по нескольким замерам.",
+          "Если дальномер стоит сбоку — переставьте его на переднюю стенку в редакторе робота (кнопка ✎ у надписи «Робот»)."
+        ],
+        "sketch": "zagotovki/zanyatie-5.ino",
+        "solution": "resheniya/zanyatie-5.ino"
+      },
+      "score": [
+        {
+          "points": 2,
+          "check": "robot_in_zone",
+          "args": {
+            "zone": "WALLSTOP"
+          },
+          "text": "робот целиком в полосе перед стенкой"
+        },
+        {
+          "points": 1,
+          "check": "robot_stopped",
+          "args": {},
+          "text": "робот остановился"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "title": "Вытолкни кубик",
+      "time_limit_s": 45,
+      "start": {
+        "zone": "START3",
+        "yaw_deg": 0
+      },
+      "text": "В ринге лежит кубик. Вытолкнуть его целиком за чёрную границу, а самому не покинуть ринг полностью.",
+      "lesson": {
+        "level": 3,
+        "goal": "толкание предмета, ограничение пути по энкодерам",
+        "hints": [
+          "Кубик стоит прямо перед роботом — достаточно ехать прямо и вовремя остановиться.",
+          "Посчитайте путь: от центра ринга до границы 330 мм; кубику нужно уйти за неё целиком, а роботу — нет.",
+          "Хват можно повернуть так, чтобы он не мешал: s.attach(SERVO_PIN, 500, 2500); s.write(угол)."
+        ],
+        "sketch": "zagotovki/zanyatie-6.ino",
+        "solution": "resheniya/zanyatie-6.ino"
+      },
+      "score": [
+        {
+          "points": 2,
+          "check": "object_outside_zone",
+          "args": {
+            "zone": "RINGOUT",
+            "object": "CUBE"
+          },
+          "text": "кубик целиком за границей ринга"
+        },
+        {
+          "points": 1,
+          "check": "robot_crosses_zone",
+          "args": {
+            "zone": "RING"
+          },
+          "text": "робот не покинул ринг целиком"
+        }
+      ]
+    }
+  ],
+  "generator": "node tools/fields/uchebnoe-pole.js"
+}

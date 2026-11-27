@@ -1,0 +1,44 @@
+/* Редактор поля: холст слева, значения справа. Подписи — только у полей ввода. */
+body.editor { display: flex; flex-direction: column; height: 100%; }
+.editorMain { flex: 1; display: grid; grid-template-columns: 1fr 300px; min-height: 0; }
+.canvasWrap { position: relative; background: #15171b; overflow: hidden; }
+.canvasWrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+.side { border-left: 1px solid #3a3c42; padding: 12px; display: flex; flex-direction: column; gap: 14px; overflow: auto; }
+.side .row { display: flex; align-items: center; gap: 8px; }
+.side .row label { flex: 1; color: #aaa; font-size: 12px; }
+.side .row input { width: 120px; }
+.side .step { border-top: 1px solid #3a3c42; padding-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+.side .step b { font-size: 12px; color: #cfd6de; }
+.side .val { font-size: 12px; color: #9aa4b0; font-variant-numeric: tabular-nums; }
+.side .val.ok { color: #7ee787; }
+.issues { margin-top: auto; font-size: 12px; line-height: 1.6; }
+.issues .err { color: #ff7b72; }
+.issues .warn { color: #ffd23c; }
+.zoneList { display: flex; flex-wrap: wrap; gap: 4px; max-height: 120px; overflow: auto; }
+.zoneRow { font-size: 12px; padding: 2px 8px; }
+.zoneRow.on { border-color: #ffd23c; color: #ffd23c; }
+.zoneForm { display: flex; flex-direction: column; gap: 6px; }
+.zoneForm:empty { display: none; }
+button.danger { align-self: flex-start; border-color: #ff7b72; color: #ff7b72; }
+.side .seg.tools { display: flex; flex-wrap: wrap; gap: 4px; }
+.side .seg.tools button { font-size: 12px; padding: 3px 8px; }
+.side .row input[type="color"] { width: 48px; padding: 0; height: 24px; }
+.side .row input[type="checkbox"] { width: auto; }
+.side textarea { width: 120px; resize: vertical; }
+.crit { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; border-top: 1px dashed #3a3c42; padding-top: 6px; }
+.crit select, .crit input { font-size: 12px; }
+.crit select { max-width: 170px; }
+.crit input[type="number"], .crit input[type="text"] { width: 72px; }
+.crit input.pts { width: 46px; }
+.crit .inv { display: flex; align-items: center; gap: 2px; color: #aaa; font-size: 12px; }
+.crit button.danger { padding: 2px 6px; }
+.sideTabs { display: flex; gap: 4px; }
+.sideTabs button { flex: 1; font-size: 12px; padding: 4px 2px; }
+.sidePage { display: flex; flex-direction: column; gap: 14px; }
+.sidePage > .step:first-child { border-top: none; padding-top: 0; }
+.sidePage[hidden] { display: none; }
+
+.title .brandIcon { width: 22px; height: 22px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+
+.objCargoRow { display: flex; gap: 6px; margin-top: 6px; }
+.objCargoRow select { flex: 1; min-width: 0; }

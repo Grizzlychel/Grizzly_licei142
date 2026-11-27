@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Grizzly</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data: blob:; script-src 'self' file: 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' file: 'unsafe-inline'; worker-src 'self' file: blob: data:; img-src 'self' file: data: blob:">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+        "three": "../node_modules/three/build/three.module.js",
+        "three/addons/": "../node_modules/three/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <header>
+    <!-- над редактором — всё для кода; над полем — робот и полигон. Колонки шапки повторяют колонки окна -->
+    <div class="hcode">
+      <span class="brand" title="Grizzly — симулятор робота «БУБА»"><img src="../assets/grizzly-64.png" alt="">Grizzly</span>
+      <button id="btnOpen" title="Открыть скетч">Открыть</button>
+      <button id="btnSave" title="Сохранить скетч (Ctrl+S)">Сохранить</button>
+      <button id="btnLibs" title="Библиотеки Arduino: найти, установить, удалить — те же, что в Arduino IDE">Библиотеки</button>
+      <button id="btnRun" class="primary" title="Компилировать, загрузить и включить питание (F5)">▶ Загрузить</button>
+      <button id="btnSettings" class="tool" title="Настройки: графика, arduino-cli, пакет плат">⚙</button>
+    </div>
+    <div></div>
+    <div class="hscene">
+      <label>Робот<button id="btnRobotEditor" class="tool" title="Редактор робота">✎</button></label>
+      <label>Полигон <select id="field"></select><button id="btnFieldEditor" class="tool" title="Редактор поля">✎</button></label>
+      <span id="status" class="status">Готов</span>
+    </div>
+  </header>
+  <main>
+    <section class="left">
+      <div class="fileTabs" id="fileTabs" role="tablist" aria-label="Файлы скетча"></div>
+      <div id="editor"></div>
+      <div class="split h" id="splitH" role="separator" aria-label="Граница редактора и консоли"></div>
+      <div class="console">
+        <div class="tabs">
+          <button data-tab="serial" class="active">Монитор</button>
+          <button data-tab="plot">Плоттер</button>
+          <button data-tab="build">Компиляция</button>
+          <span class="grow"></span>
+          <label class="chk"><input type="checkbox" id="serAuto" checked> Прокрутка</label>
+          <label class="chk"><input type="checkbox" id="serTime"> Время</label>
+          <button id="serSave" class="small">Сохранить</button>
+          <button id="serClear" class="small">Очистить</button>
+        </div>
+        <pre id="serial" class="pane active"></pre>
+        <div id="plot" class="pane plot"><canvas id="plotCanvas"></canvas><div id="plotLegend" class="legend"></div></div>
+        <pre id="build" class="pane"></pre>
+        <form id="serialForm">
+          <input id="serialInput" placeholder="Отправить в порт…" autocomplete="off">
+          <select id="serEol" title="Окончание строки">
+            <option value="">Без окончания</option>
+            <option value="\n">NL</option>
+            <option value="\r">CR</option>
+            <option value="\r\n" selected>NL + CR</option>
+          </select>
+          <button>Отправить</button>
+        </form>
+      </div>
+    </section>
+    <div class="split v" id="splitV" role="separator" aria-label="Граница кода и сцены"></div>
+    <section class="right">
+      <div id="view"></div>
+      <div class="views">
+        <button data-view="top" title="Клавиша 1">Сверху</button>
+        <button data-view="overview" title="Клавиша 2">Обзор</button>
+        <button data-view="chase" title="Клавиша 3">За роботом</button>
+        <button data-view="close" title="Клавиша 4">Робот крупно</button>
+        <button id="btnPause" title="Пауза (P)">❚❚</button>
+        <span class="seg" id="speed">
+          <button data-speed="0.25">×¼</button>
+          <button data-speed="1" class="active">×1</button>
+          <button data-speed="4">×4</button>
+        </span>
+        <button id="btnToStart" title="Поставить робота в стартовую зону">На старт</button>
+        <span class="seg cargoSeg">
+          <button id="btnCargo" title="Положить груз выбранного типа перед роботом. Delete — убрать выбранный груз">Груз +</button>
+          <select id="cargoType" title="Тип груза"></select>
+          <button id="btnCargoEdit" title="Грузы: создать свой — размер, форма, масса, цвет">✎</button>
+        </span>
+      </div>
+      <div class="hud" id="hud">
+        <div class="hudBar">
+          <b>Телеметрия</b>
+          <button id="hudToggle" class="icon" title="Свернуть">–</button>
+        </div>
+        <div class="hudBody">
+        <div>Время<span><i id="simPace" class="pace" hidden></i><b id="simTime">0,000 с</b></span></div>
+        <div id="led18Row">LED GP18<span id="led18" class="led red"></span></div>
+        <div>LED GP25<span id="led25" class="led"></span></div>
+        <div id="battRow" hidden>Аккумулятор<span id="sensBatt" title="Цифровой вольтметр в задней стенке: напряжение 3S с просадкой под током моторов">—</span></div>
+        <div id="voltRow" hidden><canvas id="hudVolt" width="228" height="90" title="Вольтметр в задней стенке робота: напряжение аккумулятора 3S, которое понижает до 5 В модуль A2"></canvas></div>
+        <div id="rgbRow" hidden><span id="rgbTitle">SK6812</span><span id="rgbLeds" title="Адресные светодиоды на плате: цвет, который выставила программа"></span></div>
+        <div class="sens">
+          <div>Линия Л / П<b id="sensLine">—</b></div>
+          <div>Энкодеры Л / П<b id="sensEnc">—</b></div>
+          <div>ШИМ Л / П<b id="sensPwm">—</b></div>
+          <div>Скорость<b id="sensSpeed">—</b></div>
+          <div>Sharp<b id="sensSharp">—</b></div>
+          <div>Ультразвук<b id="sensUs">—</b></div>
+          <div>Сервопривод<b id="sensServo">—</b></div>
+        </div>
+        <div class="controls">
+          <button id="btnPower" title="Тумблер на роботе">Питание: ВЫКЛ</button>
+          <button id="btnRobot" title="Пробел">Кнопка</button>
+          <button id="btnRobot2" hidden></button>
+        </div>
+        <div class="screen" id="hudScreenRow" hidden><canvas id="hudScreen" width="128" height="64" title="Экран робота"></canvas><pre id="hudScreenText" title="Текст на экране так, как его читает судья (шрифт Adafruit GFX). Пустые строки — точки."></pre></div>
+        </div>
+      </div>
+      <div class="tour" id="tourPanel">
+        <div class="tourHead">
+          <b>Задания</b>
+          <span id="tourMini" class="tourMini"></span>
+          <button id="tourToggle" class="icon tourToggle" title="Свернуть задания и судью">–</button>
+          <label id="tourTaskWrap"><select id="tourTask"></select></label>
+          <button id="tourDraw">Жеребьёвка</button>
+          <button id="tourStart" disabled>Старт</button>
+          <button id="tourRestart" disabled>Перезапуск</button>
+          <button id="tourFinish" disabled>Финиш и оценка</button>
+          <button id="tourProtocol" disabled>Протокол…</button>
+        </div>
+        <div class="tourBody">
+          <div class="tourStatus"><b id="tourState">не начато</b><span id="tourTime"></span>
+            <span class="grow"></span>
+            <label class="student" title="Имя ученика: каждая оценённая попытка записывается в журнал">Ученик <input id="student" maxlength="80" placeholder="Фамилия Имя"></label>
+            <button id="btnJournal" title="Журнал попыток: итоги учеников по заданиям, скетчи, выгрузка в Excel">Журнал</button></div>
+          <div id="tourTaskText" class="taskText"></div>
+          <div id="tourLot" class="muted"></div>
+          <div id="tourResult"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="settings">
+    <h3>Настройки</h3>
+    <p><label><b>Графика:</b> <select id="setGfx" title="Высокая — тени и чёткость для мощных ПК; средняя — обычные ПК; экономная — слабые ПК и ноутбуки"><option value="high">Высокая</option><option value="normal">Средняя</option><option value="low">Экономная</option></select></label></p>
+    <p><b>arduino-cli:</b> <span id="setCli">—</span></p>
+    <div class="row">
+      <button id="setFolder">Указать папку Arduino IDE…</button>
+      <button id="setFile">Указать файл arduino-cli…</button>
+    </div>
+    <p><b>Пакет плат Raspberry Pi Pico/RP2040:</b> <span id="setCore">—</span></p>
+    <div class="row"><button id="setInstall">Установить пакет плат Pico</button></div>
+    <pre id="setLog"></pre>
+    <div class="row end"><button id="setClose" class="primary">Закрыть</button></div>
+  </dialog>
+  <dialog id="libs">
+    <h3>Библиотеки Arduino</h3>
+    <p class="muted">Те же библиотеки, что в Arduino IDE: установленная здесь видна и там. Для поиска и установки нужен интернет.</p>
+    <div class="row"><input id="libQuery" placeholder="название: Servo, SSD1306, NeoPixel…" maxlength="60"><button id="libFind">Найти</button></div>
+    <div id="libFound" class="libList"></div>
+    <h4>Установлены</h4>
+    <div id="libInstalled" class="libList"></div>
+    <pre id="libLog"></pre>
+    <div class="row end"><button id="libClose" class="primary">Закрыть</button></div>
+  </dialog>
+  <dialog id="journalDlg">
+    <h3>Журнал попыток</h3>
+    <div class="row jrTop">
+      <span class="seg"><button id="jrSum" class="on">Итоги</button><button id="jrAll">Все попытки</button></span>
+      <select id="jrField" title="Полигон"></select>
+      <input id="jrFind" placeholder="Поиск по ученику">
+      <span class="grow"></span>
+      <button id="jrCsv" title="Сохранить все попытки в CSV — открывается в Excel">В Excel (CSV)…</button>
+      <button id="jrArchive" title="Начать журнал заново: текущий файл откладывается в архив">Новый журнал…</button>
+    </div>
+    <div id="jrBody" class="jrBody"></div>
+    <pre id="jrSketch" class="jrSketch" hidden></pre>
+    <div class="row end"><span id="jrMsg" class="muted grow"></span><button id="jrOpen" disabled title="Открыть скетч выбранной попытки в новой вкладке редактора">Открыть скетч</button><button id="jrClose">Закрыть</button></div>
+  </dialog>
+  <dialog id="cargoDlg">
+    <h3>Грузы</h3>
+    <p class="muted">«Куб» и «Цилиндр» есть всегда — настройте им размер, цвет и форму. «Новый» и «Копия» добавляют ещё грузы.
+      Грузы видны в симуляторе (кнопка «Груз +») и в редакторе поля (раздел «Предметы»).</p>
+    <div class="cargoWrap">
+      <div id="cargoList" class="libList cargoList"></div>
+      <div class="cargoForm">
+        <div class="row"><label for="cgTitle">Название</label><input id="cgTitle" maxlength="60"></div>
+        <div class="row"><label for="cgShape">Форма</label><select id="cgShape"><option value="box">куб (брусок)</option><option value="cylinder">цилиндр</option></select></div>
+        <div class="row"><label for="cgL" id="cgLLabel">Длина, мм</label><input id="cgL" type="number" min="10" max="400" step="1"></div>
+        <div class="row" id="cgWRow"><label for="cgW">Ширина, мм</label><input id="cgW" type="number" min="10" max="400" step="1"></div>
+        <div class="row"><label for="cgH">Высота, мм</label><input id="cgH" type="number" min="10" max="400" step="1"></div>
+        <div class="row"><label for="cgColor">Цвет</label><input id="cgColor" type="color"><label for="cgTop" class="sub">верх</label><input id="cgTop" type="color"></div>
+        <details class="cgMore"><summary>Масса и трение</summary>
+          <div class="row"><label for="cgMass">Масса, г</label><input id="cgMass" type="number" min="1" max="2000" step="1"></div>
+          <div class="row"><label for="cgFr">Трение</label><input id="cgFr" type="number" min="0.05" max="1.5" step="0.05"></div>
+        </details>
+        <div id="cgMsg" class="muted"></div>
+      </div>
+    </div>
+    <div class="row end">
+      <button id="cgNew">Новый</button><button id="cgCopy">Копия</button><button id="cgDel" class="danger">Удалить</button>
+      <span class="grow"></span>
+      <button id="cgSave" class="primary">Сохранить</button><button id="cgClose">Закрыть</button>
+    </div>
+  </dialog>
+  <script src="../node_modules/monaco-editor/min/vs/loader.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
